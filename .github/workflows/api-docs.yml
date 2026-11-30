@@ -1,0 +1,93 @@
+name: API Docs – Auto-update OpenAPI Spec
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - 'api/src/functions/**'
+      - 'api/scripts/generate-swagger.cjs'
+  pull_request:
+    paths:
+      - 'api/src/functions/**'
+      - 'api/scripts/generate-swagger.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-openapi-spec:
+    name: Regenerate OpenAPI spec and open PR
+    runs-on: ubuntu-latest
+    # Avoid infinite loops: skip bot-triggered push/PR events.
+    # Always allow manual dispatch regardless of who triggers it.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.actor != 'github-actions[bot]'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Use GITHUB_TOKEN so the create-pull-request action can push a new branch
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install API dependencies
+        run: npm ci
+        working-directory: api
+
+      - name: Regenerate OpenAPI spec
+        run: npm run generate-swagger
+        working-directory: api
+
+      - name: Check for spec changes
+        id: diff
+        run: |
+          if git diff --quiet api/src/openapi.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update pull request with updated spec
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "docs(api): regenerate OpenAPI spec"
+          branch: auto-docs/update-openapi-spec
+          delete-branch: true
+          title: "docs(api): update OpenAPI specification"
+          body: |
+            ## Automated API documentation update
+
+            This PR was opened automatically because one or more API endpoint files changed.
+
+            The OpenAPI specification (`api/src/openapi.ts`) has been regenerated from the
+            `@openapi` JSDoc annotations in `api/src/functions/`.
+
+            ### What changed
+            - `api/src/openapi.ts` – regenerated spec
+
+            ### How to view the docs
+            After merging, navigate to `/api/docs` to explore the Swagger UI.
+
+            > **Tip:** To manually update the spec or add documentation for a new endpoint,
+            > use the Copilot prompt in `.github/prompts/generate-api-docs.prompt.md`.
+          labels: documentation,automated
+          add-paths: |
+            api/src/openapi.ts
+
+      - name: No changes detected
+        if: steps.diff.outputs.changed == 'false'
+        run: echo "OpenAPI spec is already up-to-date. No PR needed."

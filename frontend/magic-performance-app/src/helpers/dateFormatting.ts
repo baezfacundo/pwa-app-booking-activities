@@ -1,0 +1,1 @@
+export { formatTrainingDate } from './dayUtils';

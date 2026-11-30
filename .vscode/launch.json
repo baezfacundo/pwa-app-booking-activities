@@ -1,0 +1,147 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "name": "Frontend (Vite Dev Server)",
+            "request": "launch",
+            "runtimeExecutable": "bun",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "cwd": "${workspaceFolder}/frontend/magic-performance-app",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_modules>/**"
+            ],
+            "serverReadyAction": {
+                "pattern": "Local:.+(https?://\\S+)",
+                "action": "startDebugging",
+                "name": "Launch Integrated Browser"
+            },
+            "presentation": {
+                "hidden": false,
+                "group": "frontend",
+                "order": 1
+            }
+        },
+        {
+            "type": "node",
+            "name": "Frontend & Chrome",
+            "request": "launch",
+            "runtimeExecutable": "bun",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "cwd": "${workspaceFolder}/frontend/magic-performance-app",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_modules>/**"
+            ],
+            "serverReadyAction": {
+                "pattern": "Local:.+(https?://\\S+)",
+                "action": "startDebugging",
+                "name": "Chrome: Debug Frontend"
+            },
+            "presentation": {
+                "hidden": false,
+                "group": "frontend",
+                "order": 2
+            }
+        },
+        {
+            "type": "chrome",
+            "name": "Chrome: Debug Frontend",
+            "request": "launch",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}/frontend/magic-performance-app",
+            "presentation": {
+                "hidden": true,
+                "group": "frontend",
+                "order": 3
+            }
+        },
+        {
+            "name": "Launch Integrated Browser",
+            "request": "launch",
+            "type": "editor-browser",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}/frontend/magic-performance-app",
+            "presentation": {
+                "hidden": true,
+                "group": "frontend",
+                "order": 4
+            }
+        },
+        {
+            "name": "API Build",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "build"
+            ],
+            "cwd": "${workspaceFolder}/api",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_modules>/**"
+            ],
+            "presentation": {
+                "hidden": true,
+                "group": "backend",
+                "order": 1
+            }
+        },
+        {
+            "name": "Functions Debug",
+            "type": "node",
+            "request": "attach",
+            "port": 9229,
+            "preLaunchTask": "func: host start",
+            "restart": true,
+            "presentation": {
+                "hidden": false,
+                "group": "backend",
+                "order": 2
+            }
+        },
+        {
+            "type": "node",
+            "name": "Functions Start (no debug)",
+            "request": "launch",
+            "preLaunchTask": "func start",
+            "presentation": {
+                "hidden": true,
+                "group": "backend",
+                "order": 3
+            }
+        },
+        {
+            "name": "Attach to Node Functions",
+            "type": "node",
+            "request": "attach",
+            "restart": true,
+            "port": 9229,
+            "preLaunchTask": "func: host start"
+        }
+    ],
+    "compounds": [
+    {
+      "name": "🧪 Full Stack Debug",
+      "configurations": [
+        "Frontend (Vite Dev Server)",
+        "Functions Debug"
+      ]
+    },
+    {
+      "name": "⚡Full Stack Run",
+      "configurations": [
+        "Frontend & Chrome",
+        "Functions Start (no debug)"
+      ]
+    }
+  ]
+}

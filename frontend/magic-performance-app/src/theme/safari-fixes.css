@@ -1,0 +1,199 @@
+/**
+ * Safari-specific CSS fixes and optimizations
+ * This file contains workarounds for Safari/WebKit rendering issues
+ */
+
+/* Force hardware acceleration on Safari for smoother animations */
+.is-safari * {
+  -webkit-transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000;
+}
+
+/* Fix for flexbox issues in Safari */
+.is-safari .MuiBox-root,
+.is-safari .flex,
+.is-safari [class*="flex"] {
+  -webkit-box-flex: 1;
+}
+
+/* Ensure proper sizing of Material-UI components on Safari */
+.is-safari .MuiPaper-root,
+.is-safari .MuiCard-root,
+.is-safari .MuiContainer-root {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* Fix input zoom issues on iOS Safari */
+.is-ios-safari input[type="text"],
+.is-ios-safari input[type="email"],
+.is-ios-safari input[type="password"],
+.is-ios-safari input[type="number"],
+.is-ios-safari input[type="tel"],
+.is-ios-safari input[type="url"],
+.is-ios-safari input[type="search"],
+.is-ios-safari textarea,
+.is-ios-safari select {
+  font-size: 16px !important;
+  /* Prevent zoom on focus - iOS Safari zooms in if font-size < 16px */
+}
+
+/* Better touch handling on iOS Safari */
+.is-ios-safari button,
+.is-ios-safari a,
+.is-ios-safari [role="button"] {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+/* Fix sticky positioning in Safari */
+.is-safari [style*="position: sticky"],
+.is-safari .sticky {
+  position: -webkit-sticky;
+  position: sticky;
+}
+
+/* Prevent overscroll bounce on iOS Safari in specific containers */
+.is-ios-safari .no-bounce {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix for safe area insets in Safari PWA mode */
+@supports (padding: env(safe-area-inset-top)) {
+  .is-safari.standalone .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .is-safari.standalone .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .is-safari.standalone .safe-area-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .is-safari.standalone .safe-area-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Fix for bottom navigation Paper component in Safari - apply GPU acceleration to the fixed element */
+.is-safari .MuiPaper-root[style*="position: fixed"][style*="bottom: 0"] {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Ensure text doesn't overflow in Safari */
+.is-safari .MuiTypography-root {
+  word-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Fix for backdrop-filter support in Safari */
+.is-safari [style*="backdrop-filter"],
+.is-safari .backdrop-blur {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Smooth scrolling on iOS Safari */
+.is-ios-safari {
+  -webkit-overflow-scrolling: touch;
+}
+
+.is-ios-safari * {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix for position fixed elements in iOS Safari */
+.is-ios-safari .MuiAppBar-root,
+.is-ios-safari .fixed-header {
+  -webkit-transform: translateZ(0);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+}
+
+/* Optimize rendering performance on Safari */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .is-safari img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Fix for Material-UI Dialog in Safari */
+.is-safari .MuiDialog-root {
+  -webkit-overflow-scrolling: touch;
+}
+
+.is-safari .MuiDialog-paper {
+  -webkit-transform: translateZ(0);
+}
+
+/* Ensure proper z-index stacking in Safari */
+.is-safari .MuiDrawer-root,
+.is-safari .MuiModal-root,
+.is-safari .MuiDialog-root {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Fix for CSS Grid in Safari */
+.is-safari [style*="display: grid"],
+.is-safari .grid {
+  display: grid;
+}
+
+/* Better font rendering on Safari */
+.is-safari {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fix for transform issues in Safari */
+.is-safari [style*="transform"] {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Prevent text size adjustment on orientation change in Safari iOS */
+.is-ios-safari {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Fix for video playback in Safari */
+.is-safari video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Ensure proper scaling of images in Safari */
+.is-safari img {
+  max-width: 100%;
+  height: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Better scrolling performance in Safari */
+.is-safari .scroll-container {
+  -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
+}
+
+/* Fix for Material-UI Transitions in Safari */
+.is-safari .MuiCollapse-root,
+.is-safari .MuiGrow-root,
+.is-safari .MuiFade-root {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}

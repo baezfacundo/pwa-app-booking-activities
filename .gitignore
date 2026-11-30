@@ -1,0 +1,46 @@
+node_modules/
+.venv/
+**/__pycache__/
+*.pyc
+__azurite_db*__.json
+__blobstorage__/
+__queuestorage__/
+__tablestorage__/
+
+# Local environment and credentials (keep publishable templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+!.env.template
+!.env.*.template
+local.settings*.json
+.npmrc
+.pypirc
+.aws/
+.azure/
+.ssh/
+.secrets/
+secrets/
+credentials.json
+service-account*.json
+
+# Private keys and certificate stores
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ecdsa
+id_ed25519
+
+# Browser sessions may contain cookies and tokens
+.auth/
+storage-state*.json
+storageState*.json
+test-results/
+playwright-report/

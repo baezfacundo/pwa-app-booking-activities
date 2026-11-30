@@ -1,0 +1,113 @@
+/* Utility classes para componentes que necesitan theme-awareness */
+
+/* Material UI overrides para temas */
+.MuiPaper-root.themed-paper {
+  background: var(--surface-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+
+.MuiTypography-root.themed-typography-primary {
+  color: var(--text-primary) !important;
+}
+
+.MuiTypography-root.themed-typography-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.MuiTypography-root.themed-typography-muted {
+  color: var(--text-muted) !important;
+}
+
+.MuiTypography-root.themed-typography-accent {
+  color: var(--text-accent) !important;
+}
+
+.MuiDivider-root.themed-divider {
+  background-color: var(--border-primary) !important;
+}
+
+.MuiTextField-root.themed-input {
+  & .MuiOutlinedInput-root {
+    background-color: var(--surface-primary) !important;
+    color: var(--text-primary) !important;
+    
+    & fieldset {
+      border-color: var(--border-primary) !important;
+    }
+    
+    &:hover fieldset {
+      border-color: var(--border-accent) !important;
+    }
+    
+    &.Mui-focused fieldset {
+      border-color: var(--color-primary) !important;
+    }
+  }
+  
+  & .MuiFormLabel-root {
+    color: var(--text-secondary) !important;
+    
+    &.Mui-focused {
+      color: var(--color-primary) !important;
+    }
+  }
+  
+  & .MuiInputBase-input::placeholder {
+    color: var(--text-muted) !important;
+  }
+}
+
+.MuiButton-root.themed-button-primary {
+  background-color: var(--color-primary) !important;
+  color: var(--bg-primary) !important;
+  border: none !important;
+  
+  &:hover {
+    background-color: var(--color-primary-hover) !important;
+  }
+}
+
+.MuiButton-root.themed-button-secondary {
+  background-color: var(--surface-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-primary) !important;
+  
+  &:hover {
+    background-color: var(--surface-secondary) !important;
+    border-color: var(--border-accent) !important;
+  }
+}
+
+.MuiButtonGroup-root.themed-button-group {
+  & .MuiButton-root {
+    border-color: var(--border-primary) !important;
+    color: var(--text-secondary) !important;
+    background-color: var(--surface-primary) !important;
+    
+    &.Mui-disabled {
+      color: var(--text-primary) !important;
+      background-color: var(--surface-secondary) !important;
+      border-color: var(--border-accent) !important;
+    }
+    
+    &:hover:not(.Mui-disabled) {
+      background-color: var(--surface-glass) !important;
+      border-color: var(--border-accent) !important;
+    }
+  }
+}
+
+.MuiCard-root.themed-card {
+  background: var(--surface-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+
+.MuiSnackbar-root.themed-snackbar {
+  & .MuiAlert-root {
+    background-color: var(--surface-secondary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-primary) !important;
+  }
+}

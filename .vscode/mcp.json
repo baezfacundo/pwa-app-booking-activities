@@ -1,0 +1,26 @@
+{
+	"servers": {
+		"playwright-test": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"run-test-mcp-server"
+			]
+		},
+		"github": {
+			"type": "http",
+			"url": "https://api.githubcopilot.com/mcp/"
+		},
+		"context7": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@upstash/context7-mcp@latest",
+				"--api-key", "${env:CONTEXT7_API_KEY}"
+			],
+			"type": "stdio"
+		}
+	},
+	"inputs": []
+}

@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS para temas con fallbacks para iOS */
+:root {
+  --color-primary: #E91E63;
+  --color-secondary: #FF6B9D;
+  --color-background: #FFFFFF;
+  --color-surface: #F8F9FA;
+  --color-text: #2D3748;
+  /* Tamaño de fuente base para prevenir zoom en iOS */
+  --base-font-size: 16px;
+  --app-header-height: 4rem;
+  --app-bottom-nav-height: 4rem;
+  --app-page-padding-y: 1rem;
+  --app-page-card-padding: 1.5rem;
+  --app-page-card-margin: 0.75rem;
+  --app-page-header-gap: 1.25rem;
+}
+
+.dark {
+  --color-primary: #F06292;
+  --color-secondary: #FFB3D1;
+  --color-background: #1A202C;
+  --color-surface: #2D3748;
+  --color-text: #F7FAFC;
+}
+
+/* Aplicar variables CSS con fallbacks para iOS */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  
+  /* Multi-layer viewport height fallback strategy */
+  /* Layer 1: Standard fallback */
+  min-height: 100vh;
+  /* Layer 2: Safari/WebKit fallback (iOS < 17) */
+  min-height: -webkit-fill-available;
+  /* Layer 3: Large viewport (Safari 17+, always full even with UI) */
+  min-height: 100lvh;
+  /* Layer 4: Dynamic viewport (Safari 17+, adapts to UI) */
+  min-height: 100dvh;
+  
+  /* Fallback fonts para iOS */
+  font-family: -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  /* Fallback colors para iOS */
+  background-color: #FFFFFF;
+  background-color: var(--color-background);
+  color: #2D3748;
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
+  /* Mejoras para iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  
+  /* Prevenir zoom accidental en inputs */
+  touch-action: manipulation;
+}
+
+#root {
+  width: 100%;
+  
+  /* Multi-layer viewport height fallback strategy */
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100lvh;
+  min-height: 100dvh;
+  
+  /* CSS custom property fallback for JS-based height (oldest browsers) */
+  min-height: calc(var(--vh, 1vh) * 100);
+
+  /* Safe area insets for notched devices */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ajustes específicos para PWA en modo standalone */
+@media all and (display-mode: standalone) {
+  html, body {
+    /* Asegurar que el contenido use todo el viewport disponible */
+    width: 100%;
+    overflow-x: hidden;
+    
+    /* Multi-layer viewport height for PWA mode */
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    min-height: 100lvh;
+    min-height: 100dvh;
+    
+    /* Mantener el tamaño de fuente base consistente con el browser */
+    font-size: var(--base-font-size);
+  }
+  
+  #root {
+    width: 100%;
+    
+    /* Multi-layer viewport height for PWA mode */
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    min-height: 100lvh;
+    min-height: 100dvh;
+  }
+  
+  /* Ajustes para los inputs de Material-UI */
+  .MuiInputBase-root {
+    font-size: var(--base-font-size) !important;
+  }
+  
+  .MuiInputLabel-root {
+    font-size: var(--base-font-size) !important;
+  }
+  
+  /* Ajuste para el navbar inferior - mantener legibilidad */
+  .MuiBottomNavigation-root {
+    min-height: 64px !important;
+  }
+  
+  .MuiBottomNavigationAction-root {
+    font-size: 0.75rem !important;
+  }
+  
+  .MuiSvgIcon-root {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (display-mode: standalone) {
+  #root {
+    padding-top: calc(env(safe-area-inset-top) + 8px);
+  }
+}
+
+/* Utility classes */
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
+
+.bg-surface {
+  background-color: var(--color-surface) !important;
+}
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+
+.border-primary {
+  border-color: var(--color-primary) !important;
+}
+
+/* Prevenir zoom en inputs en iOS */
+input,
+textarea,
+select {
+  font-size: var(--base-font-size) !important;
+}
+
+/* Safari-specific fixes using CSS feature detection */
+/* For browsers that support dynamic viewport units (Safari 17+) */
+@supports (height: 100dvh) {
+  html, body {
+    min-height: 100dvh;
+  }
+  
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+/* For browsers that support large viewport units (Safari 15.4+) */
+@supports (height: 100lvh) {
+  html, body {
+    min-height: 100lvh;
+  }
+  
+  #root {
+    min-height: 100lvh;
+  }
+}
+
+/* For older Safari that supports -webkit-fill-available */
+@supports (height: -webkit-fill-available) and (not (height: 100lvh)) {
+  html, body {
+    min-height: -webkit-fill-available;
+  }
+  
+  #root {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Safari-specific class-based fixes (applied via JS) */
+.is-safari {
+  /* Additional Safari-specific fixes can be added here */
+}
+
+.is-ios-safari {
+  /* Prevent rubber band scrolling at the top/bottom on iOS */
+  overscroll-behavior-y: none;
+}
+
+.is-ios-safari body {
+  /* Ensure proper height on iOS Safari */
+  position: relative;
+}
+
+@media (min-width: 64rem) and (max-height: 60rem) {
+  :root {
+    --app-header-height: 3.5rem;
+    --app-bottom-nav-height: 3.5rem;
+    --app-page-padding-y: 0.75rem;
+    --app-page-card-padding: 1.25rem;
+    --app-page-card-margin: 0.5rem;
+    --app-page-header-gap: 0.875rem;
+  }
+
+  .app-page-shell {
+    padding-top: var(--app-page-padding-y) !important;
+    padding-bottom: var(--app-page-padding-y) !important;
+  }
+
+  .app-page-card {
+    padding: var(--app-page-card-padding) !important;
+    margin: var(--app-page-card-margin) auto !important;
+  }
+
+  .app-page-header {
+    margin-bottom: var(--app-page-header-gap) !important;
+  }
+
+  .app-page-hero-icon {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -0.375rem !important;
+  }
+
+  .app-profile-avatar {
+    width: 6rem !important;
+    height: 6rem !important;
+  }
+
+  .app-dashboard-card .MuiCardContent-root {
+    padding: 1.25rem !important;
+  }
+
+  .app-dashboard-card .MuiCardContent-root:last-child {
+    padding-bottom: 1.25rem !important;
+  }
+}
+
+/* Webkit-specific scrollbar styling for better UX */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface, #f8f9fa);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary, #e91e63);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary, #ff6b9d);
+}
+

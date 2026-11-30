@@ -1,0 +1,486 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS para temas */
+:root {
+  --transition-theme: all 0.3s ease;
+}
+
+/* Tema claro - Profesional y accesible */
+.light {
+  /* Fondos base - Tonos neutros profesionales */
+  --bg-primary: #ffffff; /* Blanco puro */
+  --bg-secondary: #f8f9fa; /* Gris muy claro */
+  
+  /* Superficies - Para cards y elementos elevados */
+  --surface-primary: #ffffff; /* Blanco puro para contraste */
+  --surface-secondary: #f1f3f4; /* Gris claro */
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  
+  /* Textos - Excelente contraste y legibilidad */
+  --text-primary: #1a202c; /* Gris muy oscuro para máximo contraste (contraste 15:1) */
+  --text-secondary: #2d3748; /* Gris oscuro (contraste 12:1) */
+  --text-muted: #4a5568; /* Gris medio (contraste 7:1) */
+  --text-accent: #2A4D7A; /* Azul oscuro para acentos */
+  
+  /* Bordes - Más definidos para mejor separación */
+  --border-primary: #d0d7de; /* Gris más visible */
+  --border-secondary: #9ca3af; /* Gris medio más contrastado */
+  --border-accent: #2A4D7A; /* Azul para acentos */
+  
+  /* Colores de acento - Profesionales */
+  --accent-primary: #2A4D7A; /* Azul principal */
+  --accent-secondary: #4a90b8; /* Azul medio para mejor contraste */
+  --accent-bg: rgba(42, 77, 122, 0.08); /* Fondo claro para acentos */
+  --accent-hover: #1e3a5f; /* Azul más oscuro para hover */
+  --accent-hover-bg: rgba(42, 77, 122, 0.12); /* Fondo hover */
+  --color-primary: #2A4D7A;
+  --color-success: #1b5e20; /* Verde más oscuro para mejor contraste */
+  --color-error: #c62828; /* Rojo más oscuro y accesible */
+  --color-warning: #e65100; /* Naranja más oscuro */
+  
+  /* Estados hover y focus */
+  --surface-hover: #e2e6ea; /* Fondo hover para elementos */
+  --text-on-accent: #ffffff; /* Texto sobre colores de acento */
+  
+  /* Efectos y sombras */
+  --effect-glow: 0 0 20px rgba(42, 77, 122, 0.15);
+  --shadow-soft: 0 2px 8px rgba(42, 77, 122, 0.08);
+  --shadow-medium: 0 4px 16px rgba(42, 77, 122, 0.12);
+  --shadow-strong: 0 8px 32px rgba(42, 77, 122, 0.16);
+  
+  /* Bordes redondeados */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  
+  /* Colores específicos de UI */
+  --icon-accent: #60a5fa;
+  --icon-container-bg: rgba(42, 77, 122, 0.1);
+  --icon-container-border: rgba(42, 77, 122, 0.4);
+  --icon-container-shadow: 0 8px 32px rgba(42, 77, 122, 0.2);
+  --button-text: #ffffff;
+  --status-success: #4caf50;
+  --status-error: #f44336;
+  --status-warning: #ff9800;
+  --status-info: #2196f3;
+  --status-pending: #f59e0b;
+  --text-label: #4a5568;        /* Más oscuro para mejor contraste en light mode */
+  --text-heading: #2d3748;      /* Más oscuro para headings en light mode */
+  
+  /* Estados deshabilitados */
+  --disabled-bg: rgba(128,128,128,0.2);
+  --disabled-border: rgba(128,128,128,0.4);
+  --disabled-text: rgba(128,128,128,0.6);
+  
+  /* Alertas */
+  --alert-warning-bg: rgba(184,134,11,0.1);
+  --alert-warning-border: rgba(184,134,11,0.3);
+  --alert-warning-icon: #B8860B;
+  --alert-error-bg: rgba(239, 68, 68, 0.1);
+  
+  /* Fondos con transparencia */
+  --bg-overlay-light: rgba(42, 77, 122, 0.05);
+  --bg-overlay-medium: rgba(42, 77, 122, 0.1);
+  --bg-overlay-strong: rgba(42, 77, 122, 0.2);
+  
+  /* Shadows y overlays para modo claro */
+  --text-shadow-dark: 0 2px 4px rgba(0,0,0,0.3);
+  --overlay-light: rgba(255,255,255,0.1);
+  --overlay-light-hover: rgba(255,255,255,0.2);
+  --overlay-dark: rgba(42,77,122,0.1);
+  --message-overlay: rgba(255,255,255,0.9);
+  --disabled-overlay: rgba(128,128,128,0.1);
+  --disabled-overlay-medium: rgba(128,128,128,0.5);
+  --disabled-overlay-strong: rgba(128,128,128,0.6);
+  
+  /* Espaciados */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  
+  color-scheme: light;
+}
+
+/* Tema oscuro - Mejorado para consistencia */
+.dark {
+  /* Fondos base */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  
+  /* Superficies */
+  --surface-primary: #1e293b;
+  --surface-secondary: #334155;
+  --surface-glass: rgba(30, 41, 59, 0.8);
+  
+  /* Textos */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-accent: #60a5fa;
+  
+  /* Bordes */
+  --border-primary: #334155;
+  --border-secondary: #475569;
+  --border-accent: #60a5fa;
+  
+  /* Colores de acento */
+  --accent-primary: #60a5fa;
+  --accent-secondary: #ff8c42;
+  --accent-bg: rgba(96, 165, 250, 0.1); /* Fondo claro para acentos */
+  --accent-hover: #3b82f6; /* Azul más intenso para hover */
+  --accent-hover-bg: rgba(96, 165, 250, 0.15); /* Fondo hover */
+  --color-primary: #60a5fa;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+  --color-success: #34d399;
+  
+  /* Estados hover y focus */
+  --surface-hover: #475569; /* Fondo hover para elementos */
+  --text-on-accent: #ffffff; /* Texto sobre colores de acento */
+  
+  /* Efectos y sombras */
+  --effect-glow: 0 0 20px rgba(42, 77, 122, 0.3);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.45);
+  
+  /* Bordes redondeados */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  
+  /* Colores específicos de UI */
+  --icon-accent: #60a5fa;
+  --icon-container-bg: rgba(96, 165, 250, 0.15);
+  --icon-container-border: rgba(96, 165, 250, 0.4);
+  --icon-container-shadow: 0 8px 32px rgba(96, 165, 250, 0.3);
+  --button-text: #ffffff;
+  --status-success: #10b981;
+  --status-error: #ef4444;
+  --status-warning: #f59e0b;
+  --status-info: #3b82f6;
+  --status-pending: #f59e0b;
+  --text-label: #94a3b8;
+  --text-heading: #cbd5e1;
+  
+  /* Estados deshabilitados */
+  --disabled-bg: rgba(75,85,99,0.3);
+  --disabled-border: rgba(75,85,99,0.5);
+  --disabled-text: rgba(75,85,99,0.7);
+  
+  /* Alertas */
+  --alert-warning-bg: rgba(251,191,36,0.15);
+  --alert-warning-border: rgba(251,191,36,0.3);
+  --alert-warning-icon: #fbbf24;
+  --alert-error-bg: rgba(239, 68, 68, 0.15);
+  
+  /* Fondos con transparencia */
+  --bg-overlay-light: rgba(30, 41, 59, 0.3);
+  --bg-overlay-medium: rgba(30, 41, 59, 0.5);
+  --bg-overlay-strong: rgba(30, 41, 59, 0.7);
+  
+  /* Shadows y overlays adicionales */
+  --text-shadow-dark: 0 2px 4px rgba(0,0,0,0.3);
+  --overlay-light: rgba(255,255,255,0.1);
+  --overlay-light-hover: rgba(255,255,255,0.2);
+  --overlay-dark: rgba(42,77,122,0.1);
+  --message-overlay: rgba(255,255,255,0.9);
+  --disabled-overlay: rgba(128,128,128,0.1);
+  --disabled-overlay-medium: rgba(128,128,128,0.5);
+  --disabled-overlay-strong: rgba(128,128,128,0.6);
+  
+  /* Espaciados */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  
+  color-scheme: dark;
+}
+
+/* Aplicar variables a elementos base */
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--transition-theme);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: var(--transition-theme);
+  
+  /* Multi-layer viewport height fallback strategy */
+  min-height: 100vh;
+  min-height: calc(var(--vh, 1vh) * 100);
+  min-height: -webkit-fill-available;
+  min-height: 100lvh;
+  min-height: 100dvh;
+}
+
+/* Clases de utilidad para componentes */
+@layer utilities {
+  /* Fondos */
+  .theme-bg-primary { background-color: var(--bg-primary); }
+  .theme-bg-secondary { background-color: var(--bg-secondary); }
+  .theme-surface-primary { background-color: var(--surface-primary); }
+  .theme-surface-secondary { background-color: var(--surface-secondary); }
+  
+  /* Textos */
+  .theme-text-primary { color: var(--text-primary); }
+  .theme-text-secondary { color: var(--text-secondary); }
+  .theme-text-muted { color: var(--text-muted); }
+  .theme-text-accent { color: var(--text-accent); }
+  
+  /* Bordes */
+  .theme-border-primary { border-color: var(--border-primary); }
+  .theme-border-secondary { border-color: var(--border-secondary); }
+  .theme-border-accent { border-color: var(--border-accent); }
+  
+  /* Acentos */
+  .theme-accent-primary { color: var(--accent-primary); }
+  .theme-accent-secondary { color: var(--accent-secondary); }
+  
+  /* Sombras modernas */
+  .theme-shadow-soft { box-shadow: var(--shadow-soft); }
+  .theme-shadow-medium { box-shadow: var(--shadow-medium); }
+  .theme-shadow-strong { box-shadow: var(--shadow-strong); }
+  
+  /* Cards mejoradas */
+  .theme-card {
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-theme);
+  }
+  
+  .theme-card-hover:hover {
+    box-shadow: var(--shadow-medium);
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+  
+  /* Botones modernos */
+  .theme-button-primary {
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--accent-primary);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+  }
+  
+  .theme-button-primary:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-1px);
+  }
+  
+  .theme-button-secondary {
+    background-color: var(--surface-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+  }
+  
+  .theme-button-secondary:hover {
+    background-color: var(--surface-primary);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .theme-input {
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+  }
+  
+  .theme-input:focus {
+    border-color: var(--accent-primary);
+    outline: none;
+  }
+}
+
+/* Theme-aware component classes */
+@layer components {
+  .themed-card {
+    @apply rounded-xl border transition-all duration-300;
+    background: var(--surface-primary);
+    border-color: var(--border-primary);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+  }
+  
+  .themed-button-primary {
+    @apply rounded-xl font-semibold transition-all duration-300;
+    background: var(--color-primary);
+    color: var(--bg-primary); /* Contraste inverso */
+  }
+  
+  .themed-button-primary:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .themed-button-secondary {
+    @apply rounded-xl font-medium border-2 transition-all duration-300;
+    border-color: var(--border-accent);
+    color: var(--text-accent);
+    background: var(--surface-primary);
+  }
+  
+  .themed-button-secondary:hover {
+    background: var(--surface-secondary);
+    border-color: var(--color-primary);
+  }
+  
+  .themed-input {
+    @apply rounded-xl border-2 transition-all duration-300;
+    background: var(--surface-primary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+  }
+  
+  .themed-input::placeholder {
+    color: var(--text-muted);
+  }
+  
+  .themed-input:focus {
+    border-color: var(--border-accent);
+    outline: none;
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: var(--surface-glass);
+    border: 1px solid var(--border-primary);
+  }
+  
+  .themed-text-primary {
+    color: var(--text-primary);
+  }
+  
+  .themed-text-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .themed-text-muted {
+    color: var(--text-muted);
+  }
+  
+  .themed-text-accent {
+    color: var(--text-accent);
+  }
+  
+  .themed-bg-primary {
+    background: var(--bg-primary);
+  }
+  
+  .themed-bg-secondary {
+    background: var(--bg-secondary);
+  }
+  
+  .themed-surface {
+    background: var(--surface-primary);
+    color: var(--text-primary);
+  }
+  
+  .themed-border {
+    border-color: var(--border-primary);
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+  }
+}
+
+/* Accesibilidad y soporte para preferencias del usuario */
+:root {
+  --focus-ring: 0 0 0 2px var(--color-primary);
+  --touch-target-size: 48px;
+  --line-height-relaxed: 1.75;
+  --letter-spacing-wide: 0.025em;
+  --transition-normal: all 0.2s ease-in-out;
+  --transition-slow: all 0.4s ease-in-out;
+}
+
+/* Respetar preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-normal: none;
+    --transition-slow: none;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soporte para alto contraste */
+@media (prefers-contrast: high) {
+  :root {
+    --border-primary: currentColor;
+    --border-secondary: currentColor;
+    --border-accent: currentColor;
+  }
+}
+
+/* Focus indicators accesibles */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Tamaños mínimos para elementos interactivos */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+a {
+  min-height: var(--touch-target-size);
+  min-width: var(--touch-target-size);
+}
+
+/* Mejoras de legibilidad */
+p, li, blockquote {
+  line-height: var(--line-height-relaxed);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  letter-spacing: var(--letter-spacing-wide);
+}

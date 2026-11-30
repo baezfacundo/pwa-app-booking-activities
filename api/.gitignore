@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.js.map
+local.settings.json
+__azurite_db*__.json
+__blobstorage__
+__queuestorage__
+.env

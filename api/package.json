@@ -1,0 +1,44 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Azure Functions API for Magic Performance App",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && copyfiles host.json package.json dist/",
+    "watch": "tsc -w",
+    "clean": "rimraf dist",
+    "start": "npm run build && func start",
+    "dev": "npm run build && func start",
+    "generate-swagger": "node scripts/generate-swagger.cjs",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.3.0",
+    "@azure/functions": "^4.7.0",
+    "@azure/storage-blob": "^12.31.0",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-ui-dist": "^5.32.4",
+    "uuid": "^14.0.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jest": "^29.5.14",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.10.7",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/uuid": "^10.0.0",
+    "@types/web-push": "^3.6.4",
+    "copyfiles": "^2.4.1",
+    "jest": "^29.7.0",
+    "rimraf": "^6.0.1",
+    "swagger-jsdoc": "^6.2.8",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.7.3"
+  }
+}
